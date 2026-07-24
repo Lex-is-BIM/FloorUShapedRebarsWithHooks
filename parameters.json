@@ -12,9 +12,15 @@
       "params": [
         {
           "name": "UseEdgeReinforcement",
-          "text": "Использовать П-образное усиление торцов",
-          "type": "Boolean",
-          "default": true
+          "text": "П-образное усиление торцов",
+          "type": "UserEnum",
+          "default": "all",
+          "items": [
+            { "key": "all", "text": "Все торцы" },
+            { "key": "openings", "text": "Только проёмы" },
+            { "key": "contour", "text": "Только контур" },
+            { "key": "none", "text": "Нет" }
+          ]
         },
         {
           "name": "UseMeshSupports",
@@ -105,14 +111,6 @@
           "entityTypeId": "608edb78-96f3-40a6-a0ec-71000105581b"
         },
         {
-          "name": "Step",
-          "text": "Шаг",
-          "type": "Length",
-          "default": 200,
-          "min": 50,
-          "max": 500
-        },
-        {
           "name": "LeftLegLength",
           "text": "Длина верхней ножки",
           "type": "Length",
@@ -135,6 +133,16 @@
           "default": 1.25,
           "min": 1.0,
           "max": 10.0
+        },
+        {
+          "name": "PositionRelativeToRebar",
+          "text": "Положение относительно стержня",
+          "type": "UserEnum",
+          "default": "before",
+          "items": [
+            { "key": "before", "text": "Перед стержнем" },
+            { "key": "after", "text": "После стержня" }
+          ]
         }
       ]
     },

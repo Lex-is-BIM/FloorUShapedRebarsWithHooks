@@ -7,7 +7,7 @@ function SetStyleParameterStates(parameters)
 
     -- Управление видимостью группы усиления торцов
     local useEdgeReinforcement = values.General.UseEdgeReinforcement
-    parameters:GetParameterGroup("EdgeReinforcement"):SetVisible(useEdgeReinforcement)
+    parameters:GetParameterGroup("EdgeReinforcement"):SetVisible(useEdgeReinforcement ~= "none")
 
     -- Управление видимостью фиксаторов
     local useMeshSupports = values.General.UseMeshSupports
@@ -31,9 +31,11 @@ function meshParameters(styleParameters)
     return DoubleReinforcingMeshParameters(frontMesh, backMesh)
 end
 
--- П-образное усиление торцов (без крюков)
+-- П-образное усиление торцов (синхронизированное)
 function createEdgeReinforcement(styleParameters)
-    if not styleParameters.General.UseEdgeReinforcement then
+    local mode = styleParameters.General.UseEdgeReinforcement
+    
+    if mode == "none" then
         return nil
     end
 
@@ -48,8 +50,21 @@ function createEdgeReinforcement(styleParameters)
     )
     uShaped.BendingFactor = params.BendingFactor
 
-    local layout = EdgeReinforcementCenteredLayout(params.Step)
-    local selectors = { ObjectSideSelector(FloorSide.Side) }
+    -- Синхронизированная раскладка
+    local placeBeforeRebar = params.PositionRelativeToRebar == "before"
+    local layout = EdgeReinforcementRebarSyncLayout(placeBeforeRebar)
+
+    -- Выбор селекторов в зависимости от режима
+    local selectors = {}
+    
+    if mode == "all" or mode == "contour" then
+        table.insert(selectors, ObjectSideSelector(FloorSide.Side))
+    end
+    
+    if mode == "all" or mode == "openings" then
+        table.insert(selectors, VoidingSelector(ModelObjectType.Hole))
+        table.insert(selectors, VoidingSelector(ModelObjectType.Opening))
+    end
 
     return EdgeReinforcementParameters(uShaped, layout, selectors)
 end
