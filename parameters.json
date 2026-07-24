@@ -1,24 +1,24 @@
 {
   "metadata": {
-    "defaultName": "Floor double mesh with U-shaped edge reinforcement and hooks",
-    "description": "Double reinforcing mesh with U-shaped edge reinforcement rebars featuring configurable leg lengths and left/right anchor hooks",
+    "defaultName": "Двойная сетка перекрытия с П-образным усилением торцов и крюками",
+    "description": "Двойная арматурная сетка с П-образным усилением торцов и настраиваемыми анкерными крюками",
     "version": "1.0.0",
     "author": "Renga Software"
   },
   "styleParameters": [
     {
       "name": "General",
-      "text": "General",
+      "text": "Общие",
       "params": [
         {
           "name": "UseEdgeReinforcement",
-          "text": "Use U-shaped edge reinforcement",
+          "text": "Использовать П-образное усиление торцов",
           "type": "Boolean",
           "default": true
         },
         {
           "name": "UseMeshSupports",
-          "text": "Use mesh supports",
+          "text": "Использовать фиксаторы сетки",
           "type": "Boolean",
           "default": true
         }
@@ -26,11 +26,11 @@
     },
     {
       "name": "ClearCover",
-      "text": "Clear cover",
+      "text": "Защитные слои",
       "params": [
         {
           "name": "Top",
-          "text": "Top face",
+          "text": "Верх",
           "type": "Length",
           "default": 25,
           "min": 0,
@@ -38,7 +38,7 @@
         },
         {
           "name": "Bottom",
-          "text": "Bottom face",
+          "text": "Низ",
           "type": "Length",
           "default": 25,
           "min": 0,
@@ -46,7 +46,7 @@
         },
         {
           "name": "Side",
-          "text": "Side faces",
+          "text": "Торцы",
           "type": "Length",
           "default": 25,
           "min": 0,
@@ -56,17 +56,17 @@
     },
     {
       "name": "LongitudinalRebar",
-      "text": "Longitudinal rebar",
+      "text": "Продольная арматура",
       "params": [
         {
           "name": "RebarStyleId",
-          "text": "Longitudinal rebar style",
+          "text": "Стиль стержня",
           "type": "Id",
           "entityTypeId": "608edb78-96f3-40a6-a0ec-71000105581b"
         },
         {
           "name": "Step",
-          "text": "Step",
+          "text": "Шаг",
           "type": "Length",
           "default": 200,
           "min": 50,
@@ -76,17 +76,17 @@
     },
     {
       "name": "TransverseRebar",
-      "text": "Transverse rebar",
+      "text": "Поперечная арматура",
       "params": [
         {
           "name": "RebarStyleId",
-          "text": "Transverse rebar style",
+          "text": "Стиль стержня",
           "type": "Id",
           "entityTypeId": "608edb78-96f3-40a6-a0ec-71000105581b"
         },
         {
           "name": "Step",
-          "text": "Step",
+          "text": "Шаг",
           "type": "Length",
           "default": 200,
           "min": 50,
@@ -96,17 +96,17 @@
     },
     {
       "name": "EdgeReinforcement",
-      "text": "U-shaped edge reinforcement",
+      "text": "П-образное усиление торцов",
       "params": [
         {
           "name": "RebarStyleId",
-          "text": "U-shaped rebar style",
+          "text": "Стиль хомута",
           "type": "Id",
           "entityTypeId": "608edb78-96f3-40a6-a0ec-71000105581b"
         },
         {
           "name": "Step",
-          "text": "Step along edge",
+          "text": "Шаг",
           "type": "Length",
           "default": 200,
           "min": 50,
@@ -114,7 +114,7 @@
         },
         {
           "name": "LeftLegLength",
-          "text": "Left leg length (top side)",
+          "text": "Длина верхней ножки",
           "type": "Length",
           "default": 150,
           "min": 50,
@@ -122,7 +122,7 @@
         },
         {
           "name": "RightLegLength",
-          "text": "Right leg length (bottom side)",
+          "text": "Длина нижней ножки",
           "type": "Length",
           "default": 150,
           "min": 50,
@@ -130,7 +130,7 @@
         },
         {
           "name": "BendingFactor",
-          "text": "Bend radius factor for U-shaped rebar (x bar diameter)",
+          "text": "Коэффициент гибки",
           "type": "Real",
           "default": 1.25,
           "min": 1.0,
@@ -138,13 +138,13 @@
         },
         {
           "name": "UseLeftHook",
-          "text": "Use left anchor hook (top side)",
+          "text": "Крюк на верхней ножке",
           "type": "Boolean",
           "default": true
         },
         {
           "name": "LeftHookAngle",
-          "text": "Left hook bend angle",
+          "text": "Угол крюка (верх)",
           "type": "UserEnum",
           "default": "180",
           "items": [
@@ -155,7 +155,7 @@
         },
         {
           "name": "LeftHookLength",
-          "text": "Left hook extension length",
+          "text": "Длина крюка (верх)",
           "type": "Length",
           "default": 100,
           "min": 20,
@@ -163,7 +163,7 @@
         },
         {
           "name": "LeftHookRotation",
-          "text": "Left hook rotation angle",
+          "text": "Поворот крюка (верх)",
           "type": "UserEnum",
           "default": "0",
           "items": [
@@ -175,13 +175,13 @@
         },
         {
           "name": "UseRightHook",
-          "text": "Use right anchor hook (bottom side)",
+          "text": "Крюк на нижней ножке",
           "type": "Boolean",
           "default": true
         },
         {
           "name": "RightHookAngle",
-          "text": "Right hook bend angle",
+          "text": "Угол крюка (низ)",
           "type": "UserEnum",
           "default": "180",
           "items": [
@@ -192,7 +192,7 @@
         },
         {
           "name": "RightHookLength",
-          "text": "Right hook extension length",
+          "text": "Длина крюка (низ)",
           "type": "Length",
           "default": 100,
           "min": 20,
@@ -200,7 +200,7 @@
         },
         {
           "name": "RightHookRotation",
-          "text": "Right hook rotation angle",
+          "text": "Поворот крюка (низ)",
           "type": "UserEnum",
           "default": "0",
           "items": [
@@ -214,17 +214,17 @@
     },
     {
       "name": "MeshSupports",
-      "text": "Mesh supports",
+      "text": "Фиксаторы сетки",
       "params": [
         {
           "name": "RebarStyleId",
-          "text": "Support rebar style",
+          "text": "Стиль фиксатора",
           "type": "Id",
           "entityTypeId": "608edb78-96f3-40a6-a0ec-71000105581b"
         },
         {
           "name": "BaseLength",
-          "text": "Base length",
+          "text": "Длина основания",
           "type": "Length",
           "default": 300,
           "min": 50,
@@ -232,7 +232,7 @@
         },
         {
           "name": "LegLength",
-          "text": "Leg length",
+          "text": "Длина ножки",
           "type": "Length",
           "default": 100,
           "min": 20,
@@ -240,7 +240,7 @@
         },
         {
           "name": "HorizontalStep",
-          "text": "Horizontal step",
+          "text": "Шаг по горизонтали",
           "type": "Length",
           "default": 600,
           "min": 200,
@@ -248,7 +248,7 @@
         },
         {
           "name": "VerticalStep",
-          "text": "Vertical step",
+          "text": "Шаг по вертикали",
           "type": "Length",
           "default": 600,
           "min": 200,
@@ -256,13 +256,13 @@
         },
         {
           "name": "UseChessOrder",
-          "text": "Use chess order",
+          "text": "Шахматный порядок",
           "type": "Boolean",
           "default": true
         },
         {
           "name": "BendingFactor",
-          "text": "Bend radius factor for supports (x bar diameter)",
+          "text": "Коэффициент гибки",
           "type": "Real",
           "default": 1.25,
           "min": 1.0,
