@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "defaultName": "Двойная сетка перекрытия с П-образным усилением торцов и крюками",
-    "description": "Двойная арматурная сетка с П-образным усилением торцов и настраиваемыми анкерными крюками",
+    "defaultName": "Двойная сетка перекрытия с П-образным усилением торцов",
+    "description": "Двойная арматурная сетка с П-образным усилением торцов",
     "version": "1.0.0",
     "author": "Renga Software"
   },
@@ -135,80 +135,6 @@
           "default": 1.25,
           "min": 1.0,
           "max": 10.0
-        },
-        {
-          "name": "UseLeftHook",
-          "text": "Крюк на верхней ножке",
-          "type": "Boolean",
-          "default": true
-        },
-        {
-          "name": "LeftHookAngle",
-          "text": "Угол крюка (верх)",
-          "type": "UserEnum",
-          "default": "180",
-          "items": [
-            { "key": "90", "text": "90°" },
-            { "key": "135", "text": "135°" },
-            { "key": "180", "text": "180°" }
-          ]
-        },
-        {
-          "name": "LeftHookLength",
-          "text": "Длина крюка (верх)",
-          "type": "Length",
-          "default": 100,
-          "min": 20,
-          "max": 300
-        },
-        {
-          "name": "LeftHookRotation",
-          "text": "Поворот крюка (верх)",
-          "type": "UserEnum",
-          "default": "0",
-          "items": [
-            { "key": "0", "text": "0°" },
-            { "key": "90", "text": "90°" },
-            { "key": "180", "text": "180°" },
-            { "key": "270", "text": "270°" }
-          ]
-        },
-        {
-          "name": "UseRightHook",
-          "text": "Крюк на нижней ножке",
-          "type": "Boolean",
-          "default": true
-        },
-        {
-          "name": "RightHookAngle",
-          "text": "Угол крюка (низ)",
-          "type": "UserEnum",
-          "default": "180",
-          "items": [
-            { "key": "90", "text": "90°" },
-            { "key": "135", "text": "135°" },
-            { "key": "180", "text": "180°" }
-          ]
-        },
-        {
-          "name": "RightHookLength",
-          "text": "Длина крюка (низ)",
-          "type": "Length",
-          "default": 100,
-          "min": 20,
-          "max": 300
-        },
-        {
-          "name": "RightHookRotation",
-          "text": "Поворот крюка (низ)",
-          "type": "UserEnum",
-          "default": "0",
-          "items": [
-            { "key": "0", "text": "0°" },
-            { "key": "90", "text": "90°" },
-            { "key": "180", "text": "180°" },
-            { "key": "270", "text": "270°" }
-          ]
         }
       ]
     },

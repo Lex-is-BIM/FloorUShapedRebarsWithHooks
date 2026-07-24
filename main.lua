@@ -8,20 +8,6 @@ function SetStyleParameterStates(parameters)
     -- Управление видимостью группы усиления торцов
     local useEdgeReinforcement = values.General.UseEdgeReinforcement
     parameters:GetParameterGroup("EdgeReinforcement"):SetVisible(useEdgeReinforcement)
-    
-    if useEdgeReinforcement then
-        -- Крюк на верхней ножке
-        local useLeftHook = values.EdgeReinforcement.UseLeftHook
-        parameters:GetParameter("EdgeReinforcement", "LeftHookAngle"):SetVisible(useLeftHook)
-        parameters:GetParameter("EdgeReinforcement", "LeftHookLength"):SetVisible(useLeftHook)
-        parameters:GetParameter("EdgeReinforcement", "LeftHookRotation"):SetVisible(useLeftHook)
-
-        -- Крюк на нижней ножке
-        local useRightHook = values.EdgeReinforcement.UseRightHook
-        parameters:GetParameter("EdgeReinforcement", "RightHookAngle"):SetVisible(useRightHook)
-        parameters:GetParameter("EdgeReinforcement", "RightHookLength"):SetVisible(useRightHook)
-        parameters:GetParameter("EdgeReinforcement", "RightHookRotation"):SetVisible(useRightHook)
-    end
 
     -- Управление видимостью фиксаторов
     local useMeshSupports = values.General.UseMeshSupports
@@ -45,7 +31,7 @@ function meshParameters(styleParameters)
     return DoubleReinforcingMeshParameters(frontMesh, backMesh)
 end
 
--- П-образное усиление торцов с крюками
+-- П-образное усиление торцов (без крюков)
 function createEdgeReinforcement(styleParameters)
     if not styleParameters.General.UseEdgeReinforcement then
         return nil
@@ -61,24 +47,6 @@ function createEdgeReinforcement(styleParameters)
         params.RightLegLength
     )
     uShaped.BendingFactor = params.BendingFactor
-
-    -- Крюк на верхней ножке
-    if params.UseLeftHook then
-        uShaped.LeftHook = RebarHookParameters(
-            math.rad(params.LeftHookAngle),
-            params.LeftHookLength,
-            math.rad(params.LeftHookRotation)
-        )
-    end
-
-    -- Крюк на нижней ножке
-    if params.UseRightHook then
-        uShaped.RightHook = RebarHookParameters(
-            math.rad(params.RightHookAngle),
-            params.RightHookLength,
-            math.rad(params.RightHookRotation)
-        )
-    end
 
     local layout = EdgeReinforcementCenteredLayout(params.Step)
     local selectors = { ObjectSideSelector(FloorSide.Side) }
