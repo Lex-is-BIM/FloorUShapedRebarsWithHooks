@@ -109,62 +109,6 @@
       ]
     },
     {
-      "name": "TopMesh",
-      "text": "Верхняя сетка",
-      "params": [
-        {
-          "name": "LongitudinalRebarStyleId",
-          "text": "Продольный стержень",
-          "type": "Id",
-          "entityTypeId": "608edb78-96f3-40a6-a0ec-71000105581b"
-        },
-        {
-          "name": "TransverseRebarStyleId",
-          "text": "Поперечный стержень",
-          "type": "Id",
-          "entityTypeId": "608edb78-96f3-40a6-a0ec-71000105581b"
-        },
-        {
-          "name": "RowsOrder",
-          "text": "Расположение продольной арматуры",
-          "type": "UserEnum",
-          "default": "longitudinal",
-          "items": [
-            { "key": "longitudinal", "text": "Поверх поперечной" },
-            { "key": "transverse", "text": "Под поперечной" }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "BottomMesh",
-      "text": "Нижняя сетка",
-      "params": [
-        {
-          "name": "LongitudinalRebarStyleId",
-          "text": "Продольный стержень",
-          "type": "Id",
-          "entityTypeId": "608edb78-96f3-40a6-a0ec-71000105581b"
-        },
-        {
-          "name": "TransverseRebarStyleId",
-          "text": "Поперечный стержень",
-          "type": "Id",
-          "entityTypeId": "608edb78-96f3-40a6-a0ec-71000105581b"
-        },
-        {
-          "name": "RowsOrder",
-          "text": "Расположение продольной арматуры",
-          "type": "UserEnum",
-          "default": "transverse",
-          "items": [
-            { "key": "longitudinal", "text": "Поверх поперечной" },
-            { "key": "transverse", "text": "Под поперечной" }
-          ]
-        }
-      ]
-    },
-    {
       "name": "EdgeReinforcement",
       "text": "П-образное усиление торцов",
       "params": [
