@@ -11,6 +11,54 @@
       "text": "Общие",
       "params": [
         {
+          "name": "LongitudinalRebarStyleId",
+          "text": "Продольный стержень",
+          "type": "Id",
+          "entityTypeId": "608edb78-96f3-40a6-a0ec-71000105581b"
+        },
+        {
+          "name": "TransverseRebarStyleId",
+          "text": "Поперечный стержень",
+          "type": "Id",
+          "entityTypeId": "608edb78-96f3-40a6-a0ec-71000105581b"
+        },
+        {
+          "name": "LongitudinalStep",
+          "text": "Шаг продольной арматуры",
+          "type": "Length",
+          "default": 200,
+          "min": 50,
+          "max": 500
+        },
+        {
+          "name": "TransverseStep",
+          "text": "Шаг поперечной арматуры",
+          "type": "Length",
+          "default": 200,
+          "min": 50,
+          "max": 500
+        },
+        {
+          "name": "TopMeshRowsOrder",
+          "text": "Расположение верхней продольной арматуры",
+          "type": "UserEnum",
+          "default": "longitudinal",
+          "items": [
+            { "key": "longitudinal", "text": "Поверх поперечной" },
+            { "key": "transverse", "text": "Под поперечной" }
+          ]
+        },
+        {
+          "name": "BottomMeshRowsOrder",
+          "text": "Расположение нижней продольной арматуры",
+          "type": "UserEnum",
+          "default": "transverse",
+          "items": [
+            { "key": "longitudinal", "text": "Поверх поперечной" },
+            { "key": "transverse", "text": "Под поперечной" }
+          ]
+        },
+        {
           "name": "UseEdgeReinforcement",
           "text": "П-образное усиление торцов",
           "type": "UserEnum",
@@ -61,42 +109,58 @@
       ]
     },
     {
-      "name": "LongitudinalRebar",
-      "text": "Продольная арматура",
+      "name": "TopMesh",
+      "text": "Верхняя сетка",
       "params": [
         {
-          "name": "RebarStyleId",
-          "text": "Стиль стержня",
+          "name": "LongitudinalRebarStyleId",
+          "text": "Продольный стержень",
           "type": "Id",
           "entityTypeId": "608edb78-96f3-40a6-a0ec-71000105581b"
         },
         {
-          "name": "Step",
-          "text": "Шаг",
-          "type": "Length",
-          "default": 200,
-          "min": 50,
-          "max": 500
+          "name": "TransverseRebarStyleId",
+          "text": "Поперечный стержень",
+          "type": "Id",
+          "entityTypeId": "608edb78-96f3-40a6-a0ec-71000105581b"
+        },
+        {
+          "name": "RowsOrder",
+          "text": "Расположение продольной арматуры",
+          "type": "UserEnum",
+          "default": "longitudinal",
+          "items": [
+            { "key": "longitudinal", "text": "Поверх поперечной" },
+            { "key": "transverse", "text": "Под поперечной" }
+          ]
         }
       ]
     },
     {
-      "name": "TransverseRebar",
-      "text": "Поперечная арматура",
+      "name": "BottomMesh",
+      "text": "Нижняя сетка",
       "params": [
         {
-          "name": "RebarStyleId",
-          "text": "Стиль стержня",
+          "name": "LongitudinalRebarStyleId",
+          "text": "Продольный стержень",
           "type": "Id",
           "entityTypeId": "608edb78-96f3-40a6-a0ec-71000105581b"
         },
         {
-          "name": "Step",
-          "text": "Шаг",
-          "type": "Length",
-          "default": 200,
-          "min": 50,
-          "max": 500
+          "name": "TransverseRebarStyleId",
+          "text": "Поперечный стержень",
+          "type": "Id",
+          "entityTypeId": "608edb78-96f3-40a6-a0ec-71000105581b"
+        },
+        {
+          "name": "RowsOrder",
+          "text": "Расположение продольной арматуры",
+          "type": "UserEnum",
+          "default": "transverse",
+          "items": [
+            { "key": "longitudinal", "text": "Поверх поперечной" },
+            { "key": "transverse", "text": "Под поперечной" }
+          ]
         }
       ]
     },

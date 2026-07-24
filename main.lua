@@ -15,23 +15,44 @@ function SetStyleParameterStates(parameters)
 end
 
 -- Создание ряда стержней
-function rebarRowParameters(group)
-    local layout = RebarRowEdgeProtectionLayout(group.Step)
-    return RebarRowParameters(group.RebarStyleId, layout)
+function rebarRowParameters(styleId, step)
+    local layout = RebarRowEdgeProtectionLayout(step)
+    return RebarRowParameters(styleId, layout)
+end
+
+-- Создание сетки
+function createMesh(styleParameters, rowsOrder)
+    local general = styleParameters.General
+    
+    local longitudinalRow = rebarRowParameters(general.LongitudinalRebarStyleId, general.LongitudinalStep)
+    local transverseRow = rebarRowParameters(general.TransverseRebarStyleId, general.TransverseStep)
+
+    local mesh = ReinforcingMeshParameters(longitudinalRow, transverseRow)
+    
+    -- Расположение продольной арматуры
+    if rowsOrder == "longitudinal" then
+        mesh.RowsOrder = ReinforcingMeshRowsOrder.LongitudinalInFront
+    else
+        mesh.RowsOrder = ReinforcingMeshRowsOrder.TransverseInFront
+    end
+    
+    return mesh
 end
 
 -- Создание двойной сетки
 function meshParameters(styleParameters)
-    local longitudinal = rebarRowParameters(styleParameters.LongitudinalRebar)
-    local transverse = rebarRowParameters(styleParameters.TransverseRebar)
+    local general = styleParameters.General
+    
+    -- Верхняя сетка
+    local topMesh = createMesh(styleParameters, general.TopMeshRowsOrder)
+    
+    -- Нижняя сетка
+    local bottomMesh = createMesh(styleParameters, general.BottomMeshRowsOrder)
 
-    local frontMesh = ReinforcingMeshParameters(longitudinal, transverse)
-    local backMesh = ReinforcingMeshParameters(longitudinal, transverse)
-
-    return DoubleReinforcingMeshParameters(frontMesh, backMesh)
+    return DoubleReinforcingMeshParameters(topMesh, bottomMesh)
 end
 
--- П-образное усиление торцов (синхронизированное)
+-- П-образное усиление торцов
 function createEdgeReinforcement(styleParameters)
     local mode = styleParameters.General.UseEdgeReinforcement
     
@@ -41,7 +62,6 @@ function createEdgeReinforcement(styleParameters)
 
     local params = styleParameters.EdgeReinforcement
 
-    -- BaseLength = 1 - автоподбор
     local uShaped = UShapedRebarParameters(
         params.RebarStyleId,
         1,
@@ -50,11 +70,9 @@ function createEdgeReinforcement(styleParameters)
     )
     uShaped.BendingFactor = params.BendingFactor
 
-    -- Синхронизированная раскладка
     local placeBeforeRebar = params.PositionRelativeToRebar == "before"
     local layout = EdgeReinforcementRebarSyncLayout(placeBeforeRebar)
 
-    -- Выбор селекторов в зависимости от режима
     local selectors = {}
     
     if mode == "all" or mode == "contour" then
@@ -73,7 +91,6 @@ end
 function createSupports(styleParameters)
     local params = styleParameters.MeshSupports
 
-    -- Высота = 1 - автоподбор
     local chair = RebarChairParameters(
         params.RebarStyleId,
         params.BaseLength,
