@@ -1,6 +1,4 @@
--- ============================================================
--- Перекрытие: двойная сетка с П-образным усилением торцов
--- ============================================================
+-- Перекрытие: двойная сетка с синхронизированными П-образными стержнями
 
 function SetStyleParameterStates(parameters)
     local values = parameters:GetParameterValues()
@@ -12,9 +10,8 @@ function SetStyleParameterStates(parameters)
     parameters:GetParameterGroup("MeshSupports"):SetVisible(useMeshSupports)
 end
 
--- ============================================================
--- РАСЧЕТ СМЕЩЕНИЯ ДЛЯ UNIFORM РАСКЛАДКИ
--- ============================================================
+
+-- Диаметр и радиус стержня по его стилю
 
 function GetRebarDiameter(rebarStyleId)
     local style = GetRebarStyle(rebarStyleId)
@@ -26,44 +23,45 @@ function GetRebarRadius(rebarStyleId)
     return GetRebarDiameter(rebarStyleId) / 2
 end
 
+
+-- Смещение для равномерной раскладки: защитный слой торца + свободный конец (25 мм) + радиус стержня
+
 function GetUniformDisplacement(styleParameters, rebarStyleId)
     local clearCover = styleParameters.ClearCover
-    
     local radius = GetRebarRadius(rebarStyleId)
     local freeEnd = 25
     local endCover = clearCover.Side or 25
-    
     return endCover + freeEnd + radius
 end
 
+
+-- Создание ряда стержней с учётом типа раскладки
+
 function CreateRebarRow(styleParameters, rebarStyleId, step, layoutMode)
     local layout
-    
     if layoutMode == "Uniform" then
         local displacement = GetUniformDisplacement(styleParameters, rebarStyleId)
         layout = RebarRowUniformLayout(step, displacement)
     else
         layout = RebarRowEdgeProtectionLayout(step)
     end
-    
     return RebarRowParameters(rebarStyleId, layout)
 end
 
--- ============================================================
--- СОЗДАНИЕ СЕТКИ
--- ============================================================
+
+-- Создание одной сетки (верхней или нижней) с заданным порядком слоёв
 
 function createMesh(styleParameters, rowsOrder)
     local general = styleParameters.General
     local layoutMode = general.LayoutMode or "EdgeProtection"
-    
+
     local longitudinalRow = CreateRebarRow(
         styleParameters,
         general.LongitudinalRebarStyleId,
         general.LongitudinalStep,
         layoutMode
     )
-    
+
     local transverseRow = CreateRebarRow(
         styleParameters,
         general.TransverseRebarStyleId,
@@ -72,32 +70,29 @@ function createMesh(styleParameters, rowsOrder)
     )
 
     local mesh = ReinforcingMeshParameters(longitudinalRow, transverseRow)
-    
     if rowsOrder == "longitudinal" then
         mesh.RowsOrder = ReinforcingMeshRowsOrder.LongitudinalInFront
     else
         mesh.RowsOrder = ReinforcingMeshRowsOrder.TransverseInFront
     end
-    
     return mesh
 end
 
+
+-- Объединение верхней и нижней сеток в двойную
+
 function meshParameters(styleParameters)
     local general = styleParameters.General
-    
     local topMesh = createMesh(styleParameters, general.TopMeshRowsOrder)
     local bottomMesh = createMesh(styleParameters, general.BottomMeshRowsOrder)
-
     return DoubleReinforcingMeshParameters(topMesh, bottomMesh)
 end
 
--- ============================================================
--- УСИЛЕНИЕ ГРАНЕЙ
--- ============================================================
+
+-- П-образные стержни для усиления торцов и проёмов, синхронизированные с основной арматурой
 
 function createEdgeReinforcement(styleParameters)
     local mode = styleParameters.General.UseEdgeReinforcement
-    
     if mode == "none" then
         return nil
     end
@@ -116,11 +111,9 @@ function createEdgeReinforcement(styleParameters)
     local layout = EdgeReinforcementRebarSyncLayout(placeBeforeRebar)
 
     local selectors = {}
-    
     if mode == "all" or mode == "contour" then
         table.insert(selectors, ObjectSideSelector(FloorSide.Side))
     end
-    
     if mode == "all" or mode == "openings" then
         table.insert(selectors, VoidingSelector(ModelObjectType.Hole))
         table.insert(selectors, VoidingSelector(ModelObjectType.Opening))
@@ -129,9 +122,8 @@ function createEdgeReinforcement(styleParameters)
     return EdgeReinforcementParameters(uShaped, layout, selectors)
 end
 
--- ============================================================
--- ФИКСАТОРЫ СЕТКИ
--- ============================================================
+
+-- Фиксаторы (поддержки) для сетки с возможностью шахматного порядка
 
 function createSupports(styleParameters)
     local params = styleParameters.MeshSupports
@@ -156,9 +148,8 @@ function createSupports(styleParameters)
     return ReinforcingMeshSupportsParameters(chair, layout)
 end
 
--- ============================================================
--- ОСНОВНАЯ ФУНКЦИЯ
--- ============================================================
+
+-- Основная точка входа: создание армирования перекрытия
 
 function CreateObjectReinforcement(object, styleParameters)
     local clearCoverRules = {
