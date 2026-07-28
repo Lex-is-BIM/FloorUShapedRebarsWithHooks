@@ -5,37 +5,74 @@
 function SetStyleParameterStates(parameters)
     local values = parameters:GetParameterValues()
 
-    -- Управление видимостью группы усиления торцов
     local useEdgeReinforcement = values.General.UseEdgeReinforcement
     parameters:GetParameterGroup("EdgeReinforcement"):SetVisible(useEdgeReinforcement ~= "none")
 
-    -- Управление видимостью фиксаторов
     local useMeshSupports = values.General.UseMeshSupports
     parameters:GetParameterGroup("MeshSupports"):SetVisible(useMeshSupports)
 end
 
--- Создание ряда стержней
-function rebarRowParameters(styleId, step, layoutMode)
+-- ============================================================
+-- РАСЧЕТ СМЕЩЕНИЯ ДЛЯ UNIFORM РАСКЛАДКИ
+-- ============================================================
+
+function GetRebarDiameter(rebarStyleId)
+    local style = GetRebarStyle(rebarStyleId)
+    local params = style:GetParameterValues()
+    return params.Diameter
+end
+
+function GetRebarRadius(rebarStyleId)
+    return GetRebarDiameter(rebarStyleId) / 2
+end
+
+function GetUniformDisplacement(styleParameters, rebarStyleId)
+    local clearCover = styleParameters.ClearCover
+    
+    local radius = GetRebarRadius(rebarStyleId)
+    local freeEnd = 25
+    local endCover = clearCover.Side or 25
+    
+    return endCover + freeEnd + radius
+end
+
+function CreateRebarRow(styleParameters, rebarStyleId, step, layoutMode)
     local layout
+    
     if layoutMode == "Uniform" then
-        layout = RebarRowUniformLayout(step, 0)
+        local displacement = GetUniformDisplacement(styleParameters, rebarStyleId)
+        layout = RebarRowUniformLayout(step, displacement)
     else
         layout = RebarRowEdgeProtectionLayout(step)
     end
-    return RebarRowParameters(styleId, layout)
+    
+    return RebarRowParameters(rebarStyleId, layout)
 end
 
--- Создание сетки
+-- ============================================================
+-- СОЗДАНИЕ СЕТКИ
+-- ============================================================
+
 function createMesh(styleParameters, rowsOrder)
     local general = styleParameters.General
     local layoutMode = general.LayoutMode or "EdgeProtection"
     
-    local longitudinalRow = rebarRowParameters(general.LongitudinalRebarStyleId, general.LongitudinalStep, layoutMode)
-    local transverseRow = rebarRowParameters(general.TransverseRebarStyleId, general.TransverseStep, layoutMode)
+    local longitudinalRow = CreateRebarRow(
+        styleParameters,
+        general.LongitudinalRebarStyleId,
+        general.LongitudinalStep,
+        layoutMode
+    )
+    
+    local transverseRow = CreateRebarRow(
+        styleParameters,
+        general.TransverseRebarStyleId,
+        general.TransverseStep,
+        layoutMode
+    )
 
     local mesh = ReinforcingMeshParameters(longitudinalRow, transverseRow)
     
-    -- Расположение продольной арматуры
     if rowsOrder == "longitudinal" then
         mesh.RowsOrder = ReinforcingMeshRowsOrder.LongitudinalInFront
     else
@@ -45,20 +82,19 @@ function createMesh(styleParameters, rowsOrder)
     return mesh
 end
 
--- Создание двойной сетки
 function meshParameters(styleParameters)
     local general = styleParameters.General
     
-    -- Верхняя сетка
     local topMesh = createMesh(styleParameters, general.TopMeshRowsOrder)
-    
-    -- Нижняя сетка
     local bottomMesh = createMesh(styleParameters, general.BottomMeshRowsOrder)
 
     return DoubleReinforcingMeshParameters(topMesh, bottomMesh)
 end
 
--- П-образное усиление торцов
+-- ============================================================
+-- УСИЛЕНИЕ ГРАНЕЙ
+-- ============================================================
+
 function createEdgeReinforcement(styleParameters)
     local mode = styleParameters.General.UseEdgeReinforcement
     
@@ -93,7 +129,10 @@ function createEdgeReinforcement(styleParameters)
     return EdgeReinforcementParameters(uShaped, layout, selectors)
 end
 
--- Фиксаторы сетки
+-- ============================================================
+-- ФИКСАТОРЫ СЕТКИ
+-- ============================================================
+
 function createSupports(styleParameters)
     local params = styleParameters.MeshSupports
 
@@ -116,6 +155,10 @@ function createSupports(styleParameters)
 
     return ReinforcingMeshSupportsParameters(chair, layout)
 end
+
+-- ============================================================
+-- ОСНОВНАЯ ФУНКЦИЯ
+-- ============================================================
 
 function CreateObjectReinforcement(object, styleParameters)
     local clearCoverRules = {
