@@ -11,6 +11,16 @@
       "text": "Общие",
       "params": [
         {
+          "name": "LayoutMode",
+          "text": "Тип раскладки",
+          "type": "UserEnum",
+          "default": "EdgeProtection",
+          "items": [
+            { "key": "EdgeProtection", "text": "С защитой граней" },
+            { "key": "Uniform", "text": "Равномерная" }
+          ]
+        },
+        {
           "name": "LongitudinalRebarStyleId",
           "text": "Продольный стержень",
           "type": "Id",
@@ -101,6 +111,14 @@
         {
           "name": "Side",
           "text": "Торцы",
+          "type": "Length",
+          "default": 25,
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "OpeningCover",
+          "text": "Проёмы",
           "type": "Length",
           "default": 25,
           "min": 0,

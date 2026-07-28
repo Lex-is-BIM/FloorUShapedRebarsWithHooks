@@ -15,17 +15,23 @@ function SetStyleParameterStates(parameters)
 end
 
 -- Создание ряда стержней
-function rebarRowParameters(styleId, step)
-    local layout = RebarRowEdgeProtectionLayout(step)
+function rebarRowParameters(styleId, step, layoutMode)
+    local layout
+    if layoutMode == "Uniform" then
+        layout = RebarRowUniformLayout(step, 0)
+    else
+        layout = RebarRowEdgeProtectionLayout(step)
+    end
     return RebarRowParameters(styleId, layout)
 end
 
 -- Создание сетки
 function createMesh(styleParameters, rowsOrder)
     local general = styleParameters.General
+    local layoutMode = general.LayoutMode or "EdgeProtection"
     
-    local longitudinalRow = rebarRowParameters(general.LongitudinalRebarStyleId, general.LongitudinalStep)
-    local transverseRow = rebarRowParameters(general.TransverseRebarStyleId, general.TransverseStep)
+    local longitudinalRow = rebarRowParameters(general.LongitudinalRebarStyleId, general.LongitudinalStep, layoutMode)
+    local transverseRow = rebarRowParameters(general.TransverseRebarStyleId, general.TransverseStep, layoutMode)
 
     local mesh = ReinforcingMeshParameters(longitudinalRow, transverseRow)
     
@@ -111,12 +117,13 @@ function createSupports(styleParameters)
     return ReinforcingMeshSupportsParameters(chair, layout)
 end
 
--- Основная функция
 function CreateObjectReinforcement(object, styleParameters)
     local clearCoverRules = {
         { ObjectSideSelector(FloorSide.Top), styleParameters.ClearCover.Top },
         { ObjectSideSelector(FloorSide.Bottom), styleParameters.ClearCover.Bottom },
-        { ObjectSideSelector(FloorSide.Side), styleParameters.ClearCover.Side }
+        { ObjectSideSelector(FloorSide.Side), styleParameters.ClearCover.Side },
+        { VoidingSelector(ModelObjectType.Hole), styleParameters.ClearCover.OpeningCover },
+        { VoidingSelector(ModelObjectType.Opening), styleParameters.ClearCover.OpeningCover }
     }
 
     local meshParams = meshParameters(styleParameters)
