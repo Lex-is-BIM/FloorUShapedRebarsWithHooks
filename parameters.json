@@ -27,10 +27,22 @@
           "entityTypeId": "608edb78-96f3-40a6-a0ec-71000105581b"
         },
         {
+          "name": "LongitudinalRebarMark",
+          "text": "Марка продольного стержня",
+          "type": "String",
+          "default": "С1"
+        },
+        {
           "name": "TransverseRebarStyleId",
           "text": "Поперечный стержень",
           "type": "Id",
           "entityTypeId": "608edb78-96f3-40a6-a0ec-71000105581b"
+        },
+        {
+          "name": "TransverseRebarMark",
+          "text": "Марка поперечного стержня",
+          "type": "String",
+          "default": "С2"
         },
         {
           "name": "LongitudinalStep",
@@ -137,6 +149,12 @@
           "entityTypeId": "608edb78-96f3-40a6-a0ec-71000105581b"
         },
         {
+          "name": "EdgeRebarMark",
+          "text": "Марка стержня П-образного хомута",
+          "type": "String",
+          "default": "П1"
+        },
+        {
           "name": "LeftLegLength",
           "text": "Длина верхней ножки",
           "type": "Length",
@@ -181,6 +199,12 @@
           "text": "Стиль фиксатора",
           "type": "Id",
           "entityTypeId": "608edb78-96f3-40a6-a0ec-71000105581b"
+        },
+        {
+          "name": "SupportRebarMark",
+          "text": "Марка стержня фиксаторов",
+          "type": "String",
+          "default": "Л1"
         },
         {
           "name": "BaseLength",

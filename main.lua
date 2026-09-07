@@ -30,14 +30,14 @@ function GetUniformDisplacement(styleParameters, rebarStyleId)
     local clearCover = styleParameters.ClearCover
     local radius = GetRebarRadius(rebarStyleId)
     local freeEnd = 25
-    local endCover = clearCover.Side or 25
+    local endCover = clearCover.Side
     return endCover + freeEnd + radius
 end
 
 
--- Создание ряда стержней с учётом типа раскладки
+-- Создание ряда стержней с учётом типа раскладки и марки
 
-function CreateRebarRow(styleParameters, rebarStyleId, step, layoutMode)
+function CreateRebarRow(styleParameters, rebarStyleId, step, layoutMode, mark)
     local layout
     if layoutMode == "Uniform" then
         local displacement = GetUniformDisplacement(styleParameters, rebarStyleId)
@@ -45,7 +45,9 @@ function CreateRebarRow(styleParameters, rebarStyleId, step, layoutMode)
     else
         layout = RebarRowEdgeProtectionLayout(step)
     end
-    return RebarRowParameters(rebarStyleId, layout)
+    local row = RebarRowParameters(rebarStyleId, layout)
+    row.Mark = mark
+    return row
 end
 
 
@@ -59,14 +61,16 @@ function createMesh(styleParameters, rowsOrder)
         styleParameters,
         general.LongitudinalRebarStyleId,
         general.LongitudinalStep,
-        layoutMode
+        layoutMode,
+        general.LongitudinalRebarMark
     )
 
     local transverseRow = CreateRebarRow(
         styleParameters,
         general.TransverseRebarStyleId,
         general.TransverseStep,
-        layoutMode
+        layoutMode,
+        general.TransverseRebarMark
     )
 
     local mesh = ReinforcingMeshParameters(longitudinalRow, transverseRow)
@@ -106,6 +110,7 @@ function createEdgeReinforcement(styleParameters)
         params.RightLegLength
     )
     uShaped.BendingFactor = params.BendingFactor
+    uShaped.Mark = params.EdgeRebarMark
 
     local placeBeforeRebar = params.PositionRelativeToRebar == "before"
     local layout = EdgeReinforcementRebarSyncLayout(placeBeforeRebar)
@@ -135,6 +140,7 @@ function createSupports(styleParameters)
         1
     )
     chair.BendingFactor = params.BendingFactor
+    chair.Mark = params.SupportRebarMark
 
     local layout = ReinforcingMeshSupportsDistanceLayout(
         params.HorizontalStep,
