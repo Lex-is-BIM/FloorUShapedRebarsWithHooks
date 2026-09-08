@@ -51,6 +51,8 @@ function CreateRebarRow(styleParameters, rebarStyleId, step, layoutMode, mark)
 end
 
 
+
+
 -- Создание одной сетки (верхней или нижней) с заданным порядком слоёв
 
 function createMesh(styleParameters, rowsOrder)
@@ -79,9 +81,12 @@ function createMesh(styleParameters, rowsOrder)
     else
         mesh.RowsOrder = ReinforcingMeshRowsOrder.TransverseInFront
     end
+    
+    -- Минимальная длина стержня
+    mesh.MinRebarLength = general.MinRebarLength
+    
     return mesh
 end
-
 
 -- Объединение верхней и нижней сеток в двойную
 

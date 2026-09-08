@@ -97,6 +97,14 @@
           "text": "Использовать фиксаторы сетки",
           "type": "Boolean",
           "default": true
+        },
+        {
+          "name": "MinRebarLength",
+          "text": "Минимальная длина стержня",
+          "type": "Length",
+          "default": 100,
+          "min": 0,
+          "max": 10000
         }
       ]
     },
